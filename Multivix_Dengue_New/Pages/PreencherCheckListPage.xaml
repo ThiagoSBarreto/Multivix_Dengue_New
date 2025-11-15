@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Multivix_Dengue_New.Pages.PreencherCheckListPage"
+             Title="Preencher Checklist">
+
+    <Grid RowDefinitions="*,Auto" Padding="12" RowSpacing="12">
+        <CollectionView Grid.Row="0" ItemsSource="{Binding Items}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center" Padding="10">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnItemTapped" NumberOfTapsRequired="1" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <CheckBox IsChecked="{Binding isChecked, Mode=TwoWay}" VerticalOptions="Center" />
+                        <Label Text="{Binding Titulo}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="Salvar" Clicked="SalvarClicked" HorizontalOptions="Fill" />
+    </Grid>
+</ContentPage>

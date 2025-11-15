@@ -1,0 +1,84 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ x:Class="Multivix_Dengue_New.MainPage">
+
+    <Grid RowDefinitions="45*,45*,10*" Padding="12" RowSpacing="8">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="30,0" Spacing="25">
+                <VerticalStackLayout Padding="5" Spacing="5">
+                    <Button Text="Gerenciar Areas" Command="{Binding GerenciarAreasCommand}" BackgroundColor="LightBlue" TextColor="Black" />
+                    <CollectionView ItemsSource="{Binding Areas}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nome}" FontAttributes="Bold" />
+                                    <ProgressBar Progress="{Binding Progresso}" ProgressColor="Green" HeightRequest="10" />
+                                    <Button Text="Preencher CheckList" TextColor="Black"
+ Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PreencherCheckListCommand}"
+ CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <CarouselView x:Name="ImagesCarousel" Grid.Row="1" ItemsSource="{Binding UnresolvedImages}" PeekAreaInsets="20">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Image Source="{Binding Path}" Aspect="AspectFill">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnImageTapped" NumberOfTapsRequired="1" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Button Text="🗑️"
+ TextColor="White"
+ WidthRequest="80"
+ HeightRequest="36"
+ HorizontalOptions="End"
+ VerticalOptions="Start"
+ Margin="8"
+ Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteImageCommand}"
+ CommandParameter="{Binding Path}" />
+
+                        <Button Text="✏️"
+ TextColor="White"
+ WidthRequest="80"
+ HeightRequest="36"
+ HorizontalOptions="Start"
+ VerticalOptions="Start"
+ Margin="8"
+ Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommentCommand}"
+ CommandParameter="{Binding Path}" />
+
+                        <Button Text="✔️"
+ TextColor="White"
+ WidthRequest="80"
+ HeightRequest="36"
+ HorizontalOptions="Center"
+ VerticalOptions="Start"
+ Margin="8"
+ Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MarkResolvedCommand}"
+ CommandParameter="{Binding Path}" />
+
+                        <Label Text="{Binding Comment}" TextColor="White" BackgroundColor="#80000000" HorizontalOptions="Center" VerticalOptions="End" Margin="8" />
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <Grid Grid.Row="2" Padding="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Text="Registrar Foco" Command="{Binding RegistrarFocoCommand}" HorizontalOptions="Fill" VerticalOptions="Center" />
+            <BoxView Grid.Column="0" WidthRequest="8" HorizontalOptions="End" BackgroundColor="Transparent" />
+            <Button Grid.Column="1" Text="Resolvidos" Command="{Binding OpenResolvedCommand}" HorizontalOptions="Fill" VerticalOptions="Center" />
+        </Grid>
+    </Grid>
+
+</ContentPage>
